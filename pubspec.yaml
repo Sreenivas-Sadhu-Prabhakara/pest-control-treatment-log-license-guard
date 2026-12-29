@@ -1,0 +1,26 @@
+name: pest_guard
+description: "Treatment log, warranty certificate and licence-expiry guard for pest-control operators. Offline, on-device, tamper-evident."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # crypto: sha256, for the tamper-evident hash chain over the treatment log.
+  #   The warranty disputes this tool exists to survive turn on that log, so a
+  #   real cryptographic chain earns the one dependency. Pure Dart, no network.
+  crypto: ^3.0.6
+  # shared_preferences: the one JSON register file, kept on the device.
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

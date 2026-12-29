@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Pest-control treatment log, warranty certificate & licence guard · Open MSME</title>
+<meta name="description" content="Free offline app for pest-control operators in India and the Philippines: a tamper-evident on-site treatment log, an auto-filled warranty certificate, and licence-expiry alerts for the firm and its applicators. All data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Pest-control treatment log, warranty certificate & licence guard">
+<meta property="og:description" content="Record the chemical, concentration, batch and area treated on site; generate a treatment certificate and warranty card; and keep every licence current. Offline, on-device, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">pest-control log &amp; licence guard</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Field services · India + Philippines</div>
+      <h1>Pest-control treatment log, warranty certificate &amp; licence guard</h1>
+      <p class="lede">Record exactly which pesticide, at what concentration, from which batch, over how much area &mdash; on site, as you work. The app keeps that record in a tamper-evident log, fills a treatment certificate and warranty card from it, and warns you before any firm or applicator licence lapses. On the phone, offline, under your own name.</p>
+      <div class="who">
+        <span class="pill">Termite, general, fumigation and rodent operators on contracts</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>Paper treatment records fail audits and lose warranty claims. This app replaces them with four connected pieces, each modelled on what a pest-control contract actually needs:</p>
+        <ul>
+          <li><strong>A contract with a schedule.</strong> One client, one site, the service type, your own warranty term, and the planned treatment dates. Whether each planned date has been done is read from the log, never ticked off by hand.</li>
+          <li><strong>An on-site treatment log.</strong> For each visit: the chemical, the concentration used, the batch or lot number, the area treated, the quantity applied and the applicator. The log is <strong>append-only and tamper-evident</strong> &mdash; a mistake is fixed by appending a correction that supersedes the original; both stay in the record. Each entry carries a SHA-256 hash of the entry before it, so a log changed after the fact can be told from one that was not.</li>
+          <li><strong>A treatment certificate and warranty card.</strong> Built from the log: the treatments, the totals, and the warranty end date computed from your term and the last treatment. It is stamped a draft and gated behind an acknowledgement, because the layout is the tool's own, not a prescribed form.</li>
+          <li><strong>A licence guard.</strong> The firm's licence and each applicator's certificate, with the expiry date you copy from the document, and an alert before each one lapses.</li>
+        </ul>
+
+        <h2>What it will not pretend to know</h2>
+        <p>Two things in this trade are dangerous to guess, so the app never does:</p>
+        <p><strong>Pesticide doses.</strong> The app ships <strong>no pesticide data at all</strong>. You enter each product from its own approved label, including the label's use-concentration range. The app only checks a treatment's concentration against a range <em>you</em> recorded, and a concentration it cannot check is reported as &ldquo;cannot check&rdquo; &mdash; never as a reassuring &ldquo;within range&rdquo;. An authoritative-looking wrong dose would be far worse than an honest blank.</p>
+        <p><strong>Who needs which licence, and the exact rule.</strong> The app tracks the expiry dates you enter; it does not decide eligibility and never claims a licence makes you compliant. The named rules it refers to are shown with their source and marked unverified where the source could not be confirmed. In particular the Philippine picture &mdash; whether the FDA, the FPA, or both regulate a given operator &mdash; was not confirmed, so the Philippine profile carries both an FDA and an FPA field and claims neither is on its own enough.</p>
+
+        <h2>A worked example</h2>
+        <p class="small"><em>Illustrative figures, made up for this page. Do not copy them &mdash; enter your own from your labels and contracts.</em></p>
+        <p>An anti-termite contract for &ldquo;Villa 12&rdquo; with a 5-year warranty. Two treatments are logged:</p>
+        <pre tabindex="0"><code>10 Mar 2026  Chlorpyrifos 20% EC  1.0%  120.5 sq m  36.15 L  batch CPX-221
+11 Mar 2026  Chlorpyrifos 20% EC  1.5%   80   sq m  24    L  batch CPX-221</code></pre>
+        <p>The label range on file for that product is 0.5&ndash;1.0%. The certificate then shows:</p>
+        <ul>
+          <li>Area treated: <strong>200.5 sq m</strong> (120.5 + 80), quantity used: <strong>60.15 L</strong> (36.15 + 24) &mdash; each summed exactly, as integers, never as floating-point.</li>
+          <li>Warranty valid until <strong>11 Mar 2031</strong> (last treatment + 5 years).</li>
+          <li>A loud warning that the second treatment's <strong>1.5% is above the recorded label range</strong>.</li>
+          <li>A line confirming the log verifies, or naming the exact entry where it does not.</li>
+        </ul>
+
+        <h2>How a visit goes</h2>
+        <ol class="steps">
+          <li>Add the product to your chemical register once, from its label, with the approved concentration range.</li>
+          <li>Open the contract and tap &ldquo;Log a treatment&rdquo;.</li>
+          <li>Pick the chemical, enter the concentration, batch, area and quantity, and the applicator. The app checks the concentration against the label range as you type.</li>
+          <li>Add it to the log. The entry is sealed onto the hash chain and cannot be edited afterwards &mdash; only superseded by a correction.</li>
+          <li>When the contract is complete, open the certificate, confirm the layout against your own paperwork, and copy it to print or send yourself.</li>
+          <li>Keep every licence's expiry in the licence register; the home screen warns you before any lapses.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/pest-control-treatment-log-license-guard.git
+cd pest-control-treatment-log-license-guard
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # the log, certificate, licence and parsing rules
+flutter analyze
+dart format --output=none --set-exit-if-changed lib test</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON file on the device, holding your contracts, chemicals, licences and the treatment log. That is all there is. There is no account, no server, no sync and no analytics &mdash; the app makes no network calls at all. Because the file is only on the device, export a backup now and then from Settings; it is the only backup there is.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Tamper-evident log</h3>
+          <p>Append-only, with a SHA-256 hash chain. A verify step re-walks the chain and names the first entry that was changed.</p>
+        </div>
+        <div class="feat">
+          <h3>Corrections, not edits</h3>
+          <p>A mistake is fixed by a correction that supersedes the original. Both stay in the record, visibly marked, so history is never rewritten.</p>
+        </div>
+        <div class="feat">
+          <h3>Your chemicals, your doses</h3>
+          <p>No pesticide data is shipped. Concentrations are checked only against the label range you recorded; an unknown one says so.</p>
+        </div>
+        <div class="feat">
+          <h3>Exact quantities</h3>
+          <p>Areas, volumes and concentrations are held as exact decimals and summed without drift, with the unit shown next to every figure.</p>
+        </div>
+        <div class="feat">
+          <h3>Certificate &amp; warranty</h3>
+          <p>Filled from the log, with the warranty end date derived from your term. Stamped a draft and gated behind an acknowledgement.</p>
+        </div>
+        <div class="feat">
+          <h3>Licence guard</h3>
+          <p>Firm and applicator licences with the expiry you enter. A licence with no expiry on file is flagged, never assumed valid.</p>
+        </div>
+        <div class="feat">
+          <h3>Two country profiles</h3>
+          <p>India (Insecticides Rules) and the Philippines (both FDA and FPA fields), each showing its rules with sources and unverified marks.</p>
+        </div>
+        <div class="feat">
+          <h3>Offline, on-device</h3>
+          <p>No account, no network calls, no sync. Everything stays on the phone; the manual export is your only backup.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not legal advice and makes no one compliant</strong>. It does not decide who needs which licence, it does not file or send anything, and it calculates no fees you can rely on. The named rules, rates and validity periods are shown with their sources and marked unverified where the source could not be confirmed; treat every figure as one to check against the current rules before you act on it.</p>
+        <p>The <strong>certificate and warranty layout is this tool's own working layout</strong>, not a prescribed official form. There is no single national format for a pest-control treatment certificate or an anti-termite warranty, so check the generated text against your own contract and against any format your client, bank or authority requires before issuing it.</p>
+        <p>There is <strong>no cloud and no sync</strong>. The register lives on one device; if it is lost or reset, the data goes with it unless you have taken the manual backup. The app makes <strong>no network calls</strong>, so nothing about your contracts, chemicals or clients leaves the device.</p>
+        <p>The concentration check is only as good as the label range you entered, and the warranty date is only as good as your own contract term. The app records and computes; it does not judge whether a treatment was adequate.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
